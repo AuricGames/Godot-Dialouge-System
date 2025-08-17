@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6c14fhsa0thb"]
+
+[ext_resource type="Theme" uid="uid://cr7j0qqicyv1u" path="res://Resources/MainTheme.tres" id="1_flfri"]
+[ext_resource type="Script" uid="uid://cmy1yxdrh3dxr" path="res://Scripts/settings.gd" id="2_yrknh"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_flfri")
+script = ExtResource("2_yrknh")
+
+[node name="addDialouge" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+access = 1
+filters = PackedStringArray("*.tres")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.0
+offset_top = -33.0
+offset_right = 47.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="addFile" type="Button" parent="HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Set File"
+
+[node name="removeFile" type="Button" parent="HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Delete FIle"
+
+[node name="Leave" type="Button" parent="HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leave"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer"]
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DialougeSelections" type="VBoxContainer" parent="HBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Dialouges" type="Label" parent="HBoxContainer/ScrollContainer/DialougeSelections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dialouges"
+
+[connection signal="file_selected" from="addDialouge" to="." method="_on_add_dialouge_file_selected"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/addFile" to="." method="_on_add_file_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Leave" to="." method="_on_leave_pressed"]

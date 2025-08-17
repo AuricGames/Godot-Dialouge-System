@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="dialouge" load_steps=14 format=3 uid="uid://ecxyqi6ucdui"]
+
+[ext_resource type="Script" uid="uid://bs7bua4bj4jbg" path="res://Resources/path.gd" id="1_0arit"]
+[ext_resource type="Texture2D" uid="uid://0j2q8wkwfmfn" path="res://Assets/Character portraits.png" id="2_nrtep"]
+[ext_resource type="Script" uid="uid://bv8b3p4ugumuo" path="res://Resources/Dialouge.gd" id="3_72nel"]
+[ext_resource type="Script" uid="uid://caboh4lvinxnk" path="res://Resources/Context.gd" id="4_2goo1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aw0lu"]
+atlas = ExtResource("2_nrtep")
+
+[sub_resource type="Resource" id="Resource_w8hua"]
+script = ExtResource("3_72nel")
+conditions = Dictionary[String, bool]({})
+filepath = &""
+display = SubResource("AtlasTexture_aw0lu")
+displayRect = 64
+displayMargin = 0
+text = "default"
+dialougePaths = Array[ExtResource("1_0arit")]([])
+
+[sub_resource type="Resource" id="Resource_vj6dl"]
+script = ExtResource("4_2goo1")
+root = SubResource("Resource_w8hua")
+keys = Dictionary[String, bool]({
+"is_dead": false
+})
+
+[sub_resource type="Resource" id="Resource_lvhvu"]
+script = ExtResource("1_0arit")
+response = "The tail"
+children = Array[ExtResource("1_0arit")]([])
+probability = 100
+dependencies = SubResource("Resource_vj6dl")
+emote = Vector2i(1, 3)
+signals = Dictionary[String, bool]({
+"blawg": false,
+"meow": false
+})
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yj7g7"]
+atlas = ExtResource("2_nrtep")
+
+[sub_resource type="Resource" id="Resource_nldqu"]
+script = ExtResource("3_72nel")
+conditions = Dictionary[String, bool]({})
+filepath = &""
+display = SubResource("AtlasTexture_yj7g7")
+displayRect = 64
+displayMargin = 0
+text = "default"
+dialougePaths = Array[ExtResource("1_0arit")]([])
+
+[sub_resource type="Resource" id="Resource_lktty"]
+script = ExtResource("4_2goo1")
+root = SubResource("Resource_nldqu")
+keys = Dictionary[String, bool]({
+"is_dead": false
+})
+
+[sub_resource type="Resource" id="Resource_bvpln"]
+script = ExtResource("1_0arit")
+response = ""
+children = Array[ExtResource("1_0arit")]([SubResource("Resource_lvhvu")])
+probability = 100
+dependencies = SubResource("Resource_lktty")
+emote = Vector2i(1, 1)
+signals = Dictionary[String, bool]({
+"blawg": false,
+"meow": false
+})
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7hc1"]
+atlas = ExtResource("2_nrtep")
+
+[resource]
+script = ExtResource("3_72nel")
+conditions = Dictionary[String, bool]({})
+filepath = &""
+display = SubResource("AtlasTexture_d7hc1")
+displayRect = 64
+displayMargin = 0
+text = "user://testing.tres"
+dialougePaths = Array[ExtResource("1_0arit")]([SubResource("Resource_bvpln")])
