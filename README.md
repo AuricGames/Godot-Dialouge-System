@@ -20,3 +20,5 @@ To download just go to exports and pick either Windows or Linux and download the
 Your dialouges will be saved in the user:// files (Linux:~/.local/share/godot/app_userdata/[project_name],Windows:%APPDATA%\Godot\app_userdata\[project_name]).
 To create a new dialouge simply open the Editor with no loaded dialouges and it will create one automatically.\
 Have fun sharing and playing through dialouges!
+
+Can play in browser for preview: https://aurictesla.itch.io/godot-dialouge-system-tool
