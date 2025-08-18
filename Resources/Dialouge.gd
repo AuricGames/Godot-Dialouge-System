@@ -28,7 +28,7 @@ func _begin():
 	#end if no possible, maybe basic person doesn't wanna talk to you right now
 	if validDia.size() == 0:
 		print("no valid paths found")
-		return
+		return null
 		
 	#between 100 and 0
 	var roll = randf()*100
@@ -38,12 +38,13 @@ func _begin():
 		if(x.probability > roll):
 			chosen = x
 			print("chose ", chosen.response)
-			return
+			return x
 			
 	#not caught in rolls
 	validDia.sort_custom(chosen._sortPath)
 	chosen = validDia.front()
 	print("bad rolls")
+	return chosen
 	
 
 func _addPath(pAdd : path):

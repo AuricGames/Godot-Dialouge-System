@@ -7,11 +7,8 @@ class_name path
 @export var dependencies : context = context.new() #maybe another resource
 @export var emote := Vector2i(0,0)
 
-var continuation : Array[path]
+var continuation : Array[path] = []
 @export var signals : Dictionary[String,bool]
-
-signal emoting
-signal options
 
 func _init(par : dialouge = dialouge.new()) -> void:
 	dependencies.root = par
@@ -28,7 +25,7 @@ func _decision():
 	if validDia.size() == 0:
 		print("no valid paths found")
 		_end()
-		return 
+		return continuation
 		
 	#between 100 and 0
 	var roll = randf()*100
@@ -55,7 +52,7 @@ func _decision():
 		pass
 		
 	#emit
-	options.emit(continuation)
+	return continuation
 
 #for the npc to reply
 func _reply():
@@ -83,7 +80,7 @@ func _reply():
 	for x in validDia:
 		if(x.probability > roll):
 			#could roll these together they have duplicates
-			emoting.emit(x.emote)
+			#emoting.emit(x.emote)
 			return x
 			
 	#not caught in rols
@@ -92,7 +89,7 @@ func _reply():
 	
 	#replace these with normal signals
 	#will programatically connect signals on dialouge loading to some framework
-	emoting.emit(validDia.front().emote)
+	#emoting.emit(validDia.front().emote)
 	return validDia.front()
 	
 

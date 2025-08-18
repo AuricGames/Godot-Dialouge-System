@@ -1,0 +1,155 @@
+[gd_scene load_steps=11 format=3 uid="uid://3emw8ub5y1dq"]
+
+[ext_resource type="Theme" uid="uid://cr7j0qqicyv1u" path="res://Resources/MainTheme.tres" id="1_417di"]
+[ext_resource type="Script" uid="uid://da57ufyktk6w2" path="res://Scripts/story_viewer.gd" id="1_ptx2n"]
+[ext_resource type="Shader" uid="uid://d463mo2m8nnb" path="res://Assets/story_viewer_background.gdshader" id="2_417di"]
+[ext_resource type="Texture2D" uid="uid://db8hcuph0bbj0" path="res://Assets/IMG_9543.jpg" id="3_cfimv"]
+[ext_resource type="Shader" uid="uid://biy0fqaa7ns5k" path="res://Assets/story_viewer_pixelate.gdshader" id="4_qlhft"]
+[ext_resource type="Texture2D" uid="uid://0j2q8wkwfmfn" path="res://Assets/Character portraits.png" id="6_cfimv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_63vqf"]
+shader = ExtResource("2_417di")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wlm2s"]
+shader = ExtResource("4_qlhft")
+shader_parameter/PIXEL_SIZE = 6.4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlhft"]
+atlas = ExtResource("6_cfimv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63vqf"]
+atlas = ExtResource("6_cfimv")
+region = Rect2(0, 0, 64, 64)
+
+[node name="storyViewer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_417di")
+script = ExtResource("1_ptx2n")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="SubViewport"]
+material = SubResource("ShaderMaterial_63vqf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_cfimv")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_wlm2s")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Leave" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+text = "Leave"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -59.5
+offset_top = -40.0
+offset_right = 59.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Opt1" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opt1"
+
+[node name="Opt2" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opt2"
+
+[node name="Opt3" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opt3"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="DisplayChar" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = SubResource("AtlasTexture_qlhft")
+expand_mode = 5
+
+[node name="TextChar" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Character 1 goes here keep typing it up!"
+autowrap_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -328.0
+offset_bottom = 383.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="DisplayChar1" type="TextureRect" parent="MarginContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = SubResource("AtlasTexture_63vqf")
+expand_mode = 5
+
+[node name="TextChar1" type="Label" parent="MarginContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Character 2 goes here keep typing it up!"
+autowrap_mode = 3
+
+[connection signal="pressed" from="Leave" to="." method="_on_leave_pressed"]
+[connection signal="pressed" from="HBoxContainer/Opt1" to="." method="_on_opt_1_pressed"]
+[connection signal="pressed" from="HBoxContainer/Opt2" to="." method="_on_opt_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/Opt3" to="." method="_on_opt_3_pressed"]

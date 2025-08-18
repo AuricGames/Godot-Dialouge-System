@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="dialouge" load_steps=15 format=3 uid="uid://dhba7yo2yim50"]
+
+[ext_resource type="Script" uid="uid://bs7bua4bj4jbg" path="res://Resources/path.gd" id="1_qd7ld"]
+[ext_resource type="Texture2D" uid="uid://0j2q8wkwfmfn" path="res://Assets/Character portraits.png" id="2_4slq5"]
+[ext_resource type="Script" uid="uid://bv8b3p4ugumuo" path="res://Resources/Dialouge.gd" id="3_4cugq"]
+[ext_resource type="Script" uid="uid://caboh4lvinxnk" path="res://Resources/Context.gd" id="4_jfovi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tn8ts"]
+atlas = ExtResource("2_4slq5")
+
+[sub_resource type="Resource" id="Resource_i0lip"]
+script = ExtResource("3_4cugq")
+conditions = Dictionary[String, bool]({})
+filepath = &""
+display = SubResource("AtlasTexture_tn8ts")
+displayRect = 64
+displayMargin = 0
+text = "default"
+dialougePaths = Array[ExtResource("1_qd7ld")]([])
+
+[sub_resource type="Resource" id="Resource_uumvx"]
+script = ExtResource("4_jfovi")
+root = SubResource("Resource_i0lip")
+keys = Dictionary[String, bool]({})
+
+[sub_resource type="Resource" id="Resource_2i2r0"]
+script = ExtResource("1_qd7ld")
+response = "opt2"
+children = Array[ExtResource("1_qd7ld")]([])
+probability = 100
+dependencies = SubResource("Resource_uumvx")
+emote = Vector2i(0, 2)
+signals = Dictionary[String, bool]({})
+
+[sub_resource type="Resource" id="Resource_psm7u"]
+script = ExtResource("4_jfovi")
+root = SubResource("Resource_i0lip")
+keys = Dictionary[String, bool]({})
+
+[sub_resource type="Resource" id="Resource_ss6ot"]
+script = ExtResource("1_qd7ld")
+response = "opt1"
+children = Array[ExtResource("1_qd7ld")]([])
+probability = 100
+dependencies = SubResource("Resource_psm7u")
+emote = Vector2i(1, 3)
+signals = Dictionary[String, bool]({})
+
+[sub_resource type="Resource" id="Resource_cikse"]
+script = ExtResource("4_jfovi")
+root = SubResource("Resource_i0lip")
+keys = Dictionary[String, bool]({})
+
+[sub_resource type="Resource" id="Resource_2mxlr"]
+script = ExtResource("1_qd7ld")
+response = "opt3"
+children = Array[ExtResource("1_qd7ld")]([])
+probability = 100
+dependencies = SubResource("Resource_cikse")
+emote = Vector2i(0, 0)
+signals = Dictionary[String, bool]({})
+
+[sub_resource type="Resource" id="Resource_kr4ml"]
+script = ExtResource("4_jfovi")
+root = SubResource("Resource_i0lip")
+keys = Dictionary[String, bool]({})
+
+[sub_resource type="Resource" id="Resource_l5bgo"]
+script = ExtResource("1_qd7ld")
+response = ""
+children = Array[ExtResource("1_qd7ld")]([SubResource("Resource_2i2r0"), SubResource("Resource_ss6ot"), SubResource("Resource_2mxlr")])
+probability = 100
+dependencies = SubResource("Resource_kr4ml")
+emote = Vector2i(0, 3)
+signals = Dictionary[String, bool]({})
+
+[resource]
+script = ExtResource("3_4cugq")
+conditions = Dictionary[String, bool]({})
+filepath = &""
+display = SubResource("AtlasTexture_tn8ts")
+displayRect = 64
+displayMargin = 0
+text = "user://working.tres"
+dialougePaths = Array[ExtResource("1_qd7ld")]([SubResource("Resource_l5bgo")])

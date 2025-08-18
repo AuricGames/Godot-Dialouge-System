@@ -57,3 +57,4 @@ text = "Exit"
 [connection signal="pressed" from="VBoxContainer/Editor" to="." method="_on_editor_pressed"]
 [connection signal="pressed" from="VBoxContainer/Viewer" to="." method="_on_viewer_pressed"]
 [connection signal="pressed" from="VBoxContainer/Setting" to="." method="_on_setting_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

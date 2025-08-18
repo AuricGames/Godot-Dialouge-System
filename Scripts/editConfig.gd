@@ -8,6 +8,7 @@ var parent_nodes : Array[pathNode] = []
 func _ready() -> void:
 	get_menu_hbox().reparent(%SaveDialog)
 	get_menu_hbox().reparent(%addNewNode)
+	get_menu_hbox().reparent(%Leave)
 	
 	if Content == null:
 		printerr("Content not loaded, will initiate")
