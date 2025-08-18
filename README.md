@@ -1,4 +1,4 @@
-#Godot Dialouge System
+# Godot Dialouge System
 The Godot Dialouge system allows for editing and viewing godot dialouge resources. \
 The main features of these dialouge resources is probability, signals, boolean dependencies and emotions.\
 These features allow for more depth, variabillity and in my opinion fun in your CHOYA stories, additionally the graph editor is inntuitive and easily readable.
